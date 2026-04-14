@@ -317,14 +317,14 @@ Invalid input triggers a descriptive error message and re-prompts — never cras
 
 ## Implementation Phases
 
-### Phase 1 — Project Setup
+### Phase 1 — Project Setup ✅
 
-- `pyproject.toml` with `[project]`, `[project.scripts]`, `[tool.ruff]`
-- `ruff.toml`
-- `change-log.md`
-- Virtual environment (`uv venv`)
-- Install dependencies: `rich`, `pytest`
-- `src/yahtzee_li/__init__.py`
+- ✅ `pyproject.toml` with `[project]`, `[project.scripts]`, `[tool.ruff]`
+- ✅ `ruff.toml`
+- ✅ `change-log.md`
+- ✅ Virtual environment (`uv venv`)
+- ✅ Install dependencies: `rich`, `pytest`
+- ✅ `src/yahtzee_li/__init__.py`
 
 ### Phase 2 — Core Data & Scoring Logic
 
