@@ -8,6 +8,16 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [0.3.0] — 2026-04-14
+
+### Added
+
+- Phase 3: Game engine
+  - `game.py` — `Game` class with full turn/round orchestration: `run()`, `_play_turn()`, `_handle_roll_phase()`, `_handle_yahtzee_bonus()`, `_handle_scoring_phase()`, `_compute_joker_score()`, `_is_joker_active()`, `_get_final_rankings()`; full official joker rule implemented
+  - `display.py` — `Display` stub (print/input-based) enabling manual testing before the rich layer (Phase 4)
+
+---
+
 ## [0.2.0] — 2026-04-14
 
 ### Added

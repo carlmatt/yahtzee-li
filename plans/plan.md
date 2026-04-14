@@ -226,7 +226,9 @@ Game Loop (13 rounds)
 End of Game
   └─ Show final scoreboard (all players, all categories, totals)
   └─ Show winner announcement
-  └─ Prompt: play again? (yes restarts, no exits)
+  └─ Prompt: play again?
+       └─ Yes → restart; offer same players or re-enter names
+       └─ No  → exit
 ```
 
 ---
@@ -255,6 +257,10 @@ Multi-column `rich Table`: player names as column headers. Active player's colum
 ### Available Categories Table
 
 Single-player view showing unfilled categories and their potential score given the current dice values. Helps players make informed decisions.
+
+### Terminal Width
+
+Minimum supported terminal width: **80 columns**. All layouts must fit within this constraint.
 
 ---
 
@@ -333,10 +339,10 @@ Invalid input triggers a descriptive error message and re-prompts — never cras
 - ✅ `scorecard.py`: `Scorecard`
 - ✅ `player.py`: `Player`
 
-### Phase 3 — Game Engine
+### Phase 3 — Game Engine ✅
 
-- `game.py`: `Game` with full turn/round orchestration
-- Stub display calls (print-based) to enable early manual testing
+- ✅ `game.py`: `Game` with full turn/round orchestration
+- ✅ `display.py`: stub (print-based) to enable early manual testing
 
 ### Phase 4 — Rich Display Layer
 
@@ -370,9 +376,11 @@ Invalid input triggers a descriptive error message and re-prompts — never cras
 
 ---
 
-## Open Questions / Decisions Before Coding
+## Decisions
 
-1. **Joker Rule depth:** Apply the full official joker rule (bonus Yahtzee can score as Full House/Straight), or simplify? Recommendation: implement the full rule.
-2. **Single-player mode:** Play against clock/target score, or just a normal 1-player solo run? Recommendation: solo run, no AI opponent.
-3. **Terminal width:** Minimum supported terminal width — recommend 80 columns.
-4. **Play again:** After a game ends, offer to restart with same or different players.
+| # | Decision | Outcome |
+|---|----------|---------|
+| 1 | Joker Rule depth | Implement the full official joker rule (bonus Yahtzee scores Full House/Straight at face value) |
+| 2 | Single-player mode | Normal solo run — no clock or target score |
+| 3 | Terminal width | 80 columns minimum; all layouts must fit within this constraint |
+| 4 | Play again | After a game ends, offer restart with option to keep same players or re-enter names |
