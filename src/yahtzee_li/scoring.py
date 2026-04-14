@@ -121,7 +121,10 @@ def score_full_house(values: list[int]) -> int:
 
 
 def score_small_straight(values: list[int]) -> int:
-    """30 points if 4 sequential values are present, else 0.
+    """30 points if exactly 4 sequential values are present, else 0.
+
+    A Large Straight (5 sequential) does not qualify — use
+    :func:`score_large_straight` for that.
 
     Parameters
     ----------
@@ -134,6 +137,9 @@ def score_small_straight(values: list[int]) -> int:
         30 or 0.
     """
     unique = set(values)
+    # A Large Straight supersedes a Small Straight.
+    if unique in ({1, 2, 3, 4, 5}, {2, 3, 4, 5, 6}):
+        return 0
     sequences = ({1, 2, 3, 4}, {2, 3, 4, 5}, {3, 4, 5, 6})
     if any(seq.issubset(unique) for seq in sequences):
         return 30
