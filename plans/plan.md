@@ -358,13 +358,12 @@ Invalid input triggers a descriptive error message and re-prompts — never cras
 - ✅ Wire all modules together
 - Test full end-to-end playthrough manually for all player counts
 
-### Phase 6 — Test Suite
+### Phase 6 — Test Suite ✅
 
-- `tests/test_dice.py`
-- `tests/test_scoring.py`
-- `tests/test_scorecard.py`
-- `tests/test_game.py`
-- Achieve high coverage on all pure logic modules
+- ✅ `tests/test_dice.py` — 17 tests covering Die defaults, roll mechanics, hold/unhold, reset, seeded RNG
+- ✅ `tests/test_scoring.py` — 39 tests covering every scoring function + full `compute_score` dispatch table
+- ✅ `tests/test_scorecard.py` — 30 tests covering fill, available categories, bonuses, totals, `is_complete`
+- ✅ `tests/test_game.py` — 33 tests covering rankings, joker rule, Yahtzee bonus, turn cycle (119 passing total)
 
 ### Phase 7 — Polish & Documentation
 
