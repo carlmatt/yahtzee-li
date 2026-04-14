@@ -1,4 +1,4 @@
-# yahtzee-li
+# yahtzee-li *(yaht-CLI)*
 
 A professional-grade, colorful CLI Yahtzee game for 1–4 players, built in Python with `rich`.
 
