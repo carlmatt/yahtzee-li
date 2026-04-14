@@ -219,3 +219,120 @@ def test_current_player_index_cycles():
         game.run()
     # First 3 entries should be 0,1,2
     assert indices_seen[:3] == [0, 1, 2]
+
+
+# ---------------------------------------------------------------------------
+# _play_turn — integration (no patching of internals)
+# ---------------------------------------------------------------------------
+
+
+def test_play_turn_calls_show_scorecard_twice():
+    game, players, display = make_game(1)
+    display.prompt_hold_selection.return_value = None
+    display.prompt_category_selection.return_value = Category.CHANCE
+    game._play_turn(players[0])
+    assert display.show_scorecard.call_count == 2
+
+
+def test_play_turn_calls_show_turn_header():
+    game, players, display = make_game(1)
+    display.prompt_hold_selection.return_value = None
+    display.prompt_category_selection.return_value = Category.CHANCE
+    game._play_turn(players[0])
+    display.show_turn_header.assert_called_once_with(players[0], game.current_round, 13)
+
+
+def test_play_turn_fills_a_category():
+    game, players, display = make_game(1)
+    display.prompt_hold_selection.return_value = None
+    display.prompt_category_selection.return_value = Category.CHANCE
+    game._play_turn(players[0])
+    assert players[0].scorecard.is_filled(Category.CHANCE)
+
+
+# ---------------------------------------------------------------------------
+# _handle_roll_phase — loop paths
+# ---------------------------------------------------------------------------
+
+
+def test_handle_roll_phase_stops_on_none():
+    game, _players, display = make_game(1)
+    display.prompt_hold_selection.return_value = None
+    values = game._handle_roll_phase()
+    assert len(values) == 5
+    assert game._dice.rolls_used == 1
+
+
+def test_handle_roll_phase_rolls_again_with_holds():
+    game, _players, display = make_game(1)
+    display.prompt_hold_selection.side_effect = [[0, 1], None]
+    values = game._handle_roll_phase()
+    assert len(values) == 5
+    assert game._dice.rolls_used == 2
+
+
+def test_handle_roll_phase_empty_hold_rerolls_all():
+    game, _players, display = make_game(1)
+    display.prompt_hold_selection.side_effect = [[], None]
+    values = game._handle_roll_phase()
+    assert len(values) == 5
+    assert game._dice.rolls_used == 2
+
+
+def test_handle_roll_phase_uses_all_three_rolls():
+    game, _players, display = make_game(1)
+    display.prompt_hold_selection.side_effect = [[], []]
+    values = game._handle_roll_phase()
+    assert game._dice.rolls_used == 3
+    assert len(values) == 5
+
+
+# ---------------------------------------------------------------------------
+# _handle_scoring_phase
+# ---------------------------------------------------------------------------
+
+
+def test_handle_scoring_phase_fills_selected_category():
+    game, players, display = make_game(1)
+    display.prompt_category_selection.return_value = Category.CHANCE
+    game._handle_scoring_phase(players[0], [1, 2, 3, 4, 5])
+    assert players[0].scorecard.is_filled(Category.CHANCE)
+    display.show_available_categories.assert_called_once()
+    display.show_score_recorded.assert_called_once()
+
+
+# ---------------------------------------------------------------------------
+# _compute_joker_score — joker active paths
+# ---------------------------------------------------------------------------
+
+
+def test_compute_joker_score_joker_active_fixed_full_house():
+    game, players, _ = make_game(1)
+    players[0].scorecard.fill(Category.YAHTZEE, 50)
+    players[0].scorecard.fill(Category.SIXES, 30)
+    score = game._compute_joker_score(players[0], Category.FULL_HOUSE, [6, 6, 6, 6, 6])
+    assert score == 25
+
+
+def test_compute_joker_score_joker_active_fixed_small_straight():
+    game, players, _ = make_game(1)
+    players[0].scorecard.fill(Category.YAHTZEE, 50)
+    players[0].scorecard.fill(Category.FIVES, 25)
+    score = game._compute_joker_score(players[0], Category.SMALL_STRAIGHT, [5, 5, 5, 5, 5])
+    assert score == 30
+
+
+def test_compute_joker_score_joker_active_fixed_large_straight():
+    game, players, _ = make_game(1)
+    players[0].scorecard.fill(Category.YAHTZEE, 50)
+    players[0].scorecard.fill(Category.FOURS, 20)
+    score = game._compute_joker_score(players[0], Category.LARGE_STRAIGHT, [4, 4, 4, 4, 4])
+    assert score == 40
+
+
+def test_compute_joker_score_joker_active_non_fixed_uses_compute():
+    game, players, _ = make_game(1)
+    players[0].scorecard.fill(Category.YAHTZEE, 50)
+    players[0].scorecard.fill(Category.SIXES, 30)
+    score = game._compute_joker_score(players[0], Category.CHANCE, [6, 6, 6, 6, 6])
+    assert score == 30  # sum of [6,6,6,6,6]

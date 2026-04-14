@@ -249,3 +249,32 @@ def test_is_complete_requires_all_13():
     assert sc.is_complete() is False
     sc.fill(cats[-1], 0)
     assert sc.is_complete() is True
+
+
+# ---------------------------------------------------------------------------
+# reset
+# ---------------------------------------------------------------------------
+
+
+def test_reset_clears_all_scores():
+    sc = Scorecard()
+    sc.fill(Category.CHANCE, 20)
+    sc.fill(Category.ONES, 5)
+    sc.reset()
+    assert all(v is None for v in sc.scores.values())
+
+
+def test_reset_clears_yahtzee_bonus_count():
+    sc = Scorecard()
+    sc.fill(Category.YAHTZEE, 50)
+    sc.add_yahtzee_bonus()
+    sc.reset()
+    assert sc.yahtzee_bonus_count == 0
+
+
+def test_reset_allows_refilling():
+    sc = Scorecard()
+    sc.fill(Category.CHANCE, 20)
+    sc.reset()
+    sc.fill(Category.CHANCE, 15)
+    assert sc.scores[Category.CHANCE] == 15
