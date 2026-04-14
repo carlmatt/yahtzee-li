@@ -20,4 +20,8 @@ packages = ["src/yahtzee_li"]
 testpaths = ["tests"]
 
 [dependency-groups]
-dev = ["pytest>=8.0", "ruff>=0.15.10"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.10",
+]
