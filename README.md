@@ -19,8 +19,7 @@ A professional-grade, colorful CLI Yahtzee game for 1–4 players, built in Pyth
 ```bash
 git clone https://github.com/yourusername/yahtzee-li.git
 cd yahtzee-li
-uv venv
-uv pip install -e .
+uv sync
 ```
 
 ## Running the game
