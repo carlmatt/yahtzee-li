@@ -344,13 +344,13 @@ Invalid input triggers a descriptive error message and re-prompts — never cras
 - ✅ `game.py`: `Game` with full turn/round orchestration
 - ✅ `display.py`: stub (print-based) to enable early manual testing
 
-### Phase 4 — Rich Display Layer
+### Phase 4 — Rich Display Layer ✅
 
-- `display.py`: full `Display` class with all render and prompt methods
-- Dice face ASCII art
-- Live scorecard table
-- Available categories table
-- Winner / final scoreboard
+- ✅ `display.py`: full `Display` class with all render and prompt methods
+- ✅ Dice face ASCII art
+- ✅ Live scorecard table
+- ✅ Available categories table
+- ✅ Winner / final scoreboard
 
 ### Phase 5 — Entry Point & Integration
 

@@ -8,6 +8,22 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [0.4.0] — 2026-04-14
+
+### Changed
+
+- Phase 4: Rich display layer
+  - `display.py` — full `Display` class replacing the print/input stub; uses `rich` for all output and input:
+    - Welcome banner rendered as a `Panel`
+    - Dice shown as ASCII-art `Panel` columns (green border = held, white = unheld)
+    - `show_scorecard` — `rich Table` with upper/lower sections, subtotal, bonus, Yahtzee bonus, and grand total rows; active player column highlighted in cyan
+    - `show_available_categories` — table of unfilled categories with potential scores (green if > 0)
+    - Turn header rendered as a `Rule`; Yahtzee bonus as a `Panel` notification
+    - Final scoreboard and winner announcement with ranked standings
+    - All input prompts use `Console.input`; `EOFError` safely re-raised as `KeyboardInterrupt`
+
+---
+
 ## [0.3.0] — 2026-04-14
 
 ### Added
