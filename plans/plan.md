@@ -352,10 +352,10 @@ Invalid input triggers a descriptive error message and re-prompts — never cras
 - ✅ Available categories table
 - ✅ Winner / final scoreboard
 
-### Phase 5 — Entry Point & Integration
+### Phase 5 — Entry Point & Integration ✅
 
-- `main.py`
-- Wire all modules together
+- ✅ `main.py`
+- ✅ Wire all modules together
 - Test full end-to-end playthrough manually for all player counts
 
 ### Phase 6 — Test Suite

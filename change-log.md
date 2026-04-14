@@ -8,6 +8,16 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [0.5.0] — 2026-04-14
+
+### Added
+
+- Phase 5: Entry point & integration
+  - `main.py` — minimal entry point: instantiates `Display`, prompts for player setup, builds `Player` list, creates `Game`, calls `game.run()`; handles `KeyboardInterrupt` gracefully
+  - `display.py` — added `show_farewell()` for clean exit messaging (upholds "no print() outside display.py" rule)
+
+---
+
 ## [0.4.0] — 2026-04-14
 
 ### Changed

@@ -437,6 +437,10 @@ class Display:
 
         self._console.print()
 
+    def show_farewell(self) -> None:
+        """Render a goodbye message when the player quits early."""
+        self._console.print("\n[dim]Thanks for playing yahtzee-li. Goodbye![/dim]")
+
     def show_error(self, message: str) -> None:
         """Render an error message in red.
 

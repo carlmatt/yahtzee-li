@@ -23,6 +23,7 @@
 - Use proper file naming conventions.
 - Follow the established folder structure.
 - Prefer functions in modules rather than object-oriented programming though classes are fine when they make sense.
+- If you are working with a plan, keep the plan updated as you work. If you deviate from the plan, update it to reflect the changes and your reasoning.
 
 ## Tools
 
