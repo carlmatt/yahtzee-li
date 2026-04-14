@@ -155,3 +155,8 @@ class Scorecard:
     def is_complete(self) -> bool:
         """Return True when all 13 categories have been filled."""
         return all(v is not None for v in self.scores.values())
+
+    def reset(self) -> None:
+        """Clear all scores and bonuses, returning the scorecard to its initial state."""
+        self.scores = {cat: None for cat in _ALL_CATEGORIES}
+        self.yahtzee_bonus_count = 0

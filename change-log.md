@@ -8,6 +8,18 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [0.6.0] — 2026-04-14
+
+### Added
+
+- Phase 7: Polish & documentation
+  - `main.py` — play-again loop: after each game, prompts "Play again?" then "Keep the same players?"; keeps or re-creates `Player` list accordingly
+  - `scorecard.py` — `Scorecard.reset()` clears all scores and bonus count for same-player replay
+  - `display.py` — `prompt_play_again()` and `prompt_keep_players()` prompt methods with full input validation; farewell message now shown on normal exit as well as `KeyboardInterrupt`
+  - `README.md` — full usage instructions: installation, running, controls, scoring reference, and development commands
+
+---
+
 ## [0.5.0] — 2026-04-14
 
 ### Added

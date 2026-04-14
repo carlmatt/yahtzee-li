@@ -441,6 +441,52 @@ class Display:
         """Render a goodbye message when the player quits early."""
         self._console.print("\n[dim]Thanks for playing yahtzee-li. Goodbye![/dim]")
 
+    def prompt_play_again(self) -> bool:
+        """Ask whether the players want to start a new game.
+
+        Returns
+        -------
+        bool
+            True if they want another game.
+        """
+        while True:
+            try:
+                raw = (
+                    self._console.input("[bold cyan]Play again? (y/n): [/bold cyan]")
+                    .strip()
+                    .lower()
+                )
+            except EOFError as err:
+                raise KeyboardInterrupt from err
+            if raw in ("y", "yes"):
+                return True
+            if raw in ("n", "no"):
+                return False
+            self.show_error("Please enter 'y' or 'n'.")
+
+    def prompt_keep_players(self) -> bool:
+        """Ask whether to keep the same players or re-enter names.
+
+        Returns
+        -------
+        bool
+            True to keep the same players with reset scorecards.
+        """
+        while True:
+            try:
+                raw = (
+                    self._console.input("[bold cyan]Keep the same players? (y/n): [/bold cyan]")
+                    .strip()
+                    .lower()
+                )
+            except EOFError as err:
+                raise KeyboardInterrupt from err
+            if raw in ("y", "yes"):
+                return True
+            if raw in ("n", "no"):
+                return False
+            self.show_error("Please enter 'y' or 'n'.")
+
     def show_error(self, message: str) -> None:
         """Render an error message in red.
 

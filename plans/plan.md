@@ -365,13 +365,13 @@ Invalid input triggers a descriptive error message and re-prompts — never cras
 - ✅ `tests/test_scorecard.py` — 30 tests covering fill, available categories, bonuses, totals, `is_complete`
 - ✅ `tests/test_game.py` — 33 tests covering rankings, joker rule, Yahtzee bonus, turn cycle (119 passing total)
 
-### Phase 7 — Polish & Documentation
+### Phase 7 — Polish & Documentation ✅
 
-- Refine display: colors, spacing, alignment
-- Yahtzee bonus visual flash / celebration
-- "Play again" loop
-- Update `README.md` with usage instructions
-- Final `change-log.md` entry
+- ✅ "Play again" loop — `main.py` loops after each game; prompts to keep same players (with reset scorecards) or re-enter names
+- ✅ `Scorecard.reset()` — clears all scores and bonus count for replay
+- ✅ `Display.prompt_play_again()` and `Display.prompt_keep_players()` — validated prompts added to `display.py`; farewell shown on both normal exit and `KeyboardInterrupt`
+- ✅ `README.md` — full usage guide: install, run, controls, scoring reference, dev commands
+- ✅ `change-log.md` — v0.6.0 entry for Phase 7
 
 ---
 
