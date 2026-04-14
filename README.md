@@ -38,14 +38,31 @@ yahtzee-li
 
 ```bash
 # Install dev dependencies
-uv pip install -e ".[dev]"
+make install
+
+# Run the game
+make run
 
 # Run the test suite
-pytest
+make test
 
-# Lint and format
-ruff check --fix src tests
-ruff format src tests
+# Run tests with coverage report
+make test-cov
+
+# Lint and format (combined)
+make fix
+
+# Lint only
+make lint
+
+# Format only
+make format
+
+# Lint + test
+make check
+
+# Remove cache and build artifacts
+make clean
 ```
 
 ## How to Play
