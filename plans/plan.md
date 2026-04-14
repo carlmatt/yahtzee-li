@@ -326,12 +326,12 @@ Invalid input triggers a descriptive error message and re-prompts — never cras
 - ✅ Install dependencies: `rich`, `pytest`
 - ✅ `src/yahtzee_li/__init__.py`
 
-### Phase 2 — Core Data & Scoring Logic
+### Phase 2 — Core Data & Scoring Logic ✅
 
-- `dice.py`: `Die`, `Dice`
-- `scoring.py`: all scoring functions + `Category` enum + `compute_score`
-- `scorecard.py`: `Scorecard`
-- `player.py`: `Player`
+- ✅ `dice.py`: `Die`, `Dice`
+- ✅ `scoring.py`: all scoring functions + `Category` enum + `compute_score`
+- ✅ `scorecard.py`: `Scorecard`
+- ✅ `player.py`: `Player`
 
 ### Phase 3 — Game Engine
 
