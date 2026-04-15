@@ -8,6 +8,15 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [0.6.1] — 2026-04-15
+
+### Changed
+
+- `pyproject.toml` — added `authors`, `license`, `keywords`, `classifiers`, and `[project.urls]` for PyPI publication
+- `README.md` — added PyPI badges (version, Python version, license), PyPI installation instructions, and updated GitHub URLs
+
+---
+
 ## [0.6.0] — 2026-04-14
 
 ### Added

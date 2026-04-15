@@ -2,9 +2,7 @@
 
 from unittest.mock import MagicMock, patch
 
-
 from yahtzee_li.main import main
-
 
 # ---------------------------------------------------------------------------
 # Helpers

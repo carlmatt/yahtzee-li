@@ -1,5 +1,9 @@
 # yahtzee-li *(yaht-CLI)*
 
+[![PyPI version](https://img.shields.io/pypi/v/yahtzee-li.svg)](https://pypi.org/project/yahtzee-li/)
+[![Python 3.12+](https://img.shields.io/pypi/pyversions/yahtzee-li.svg)](https://pypi.org/project/yahtzee-li/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A professional-grade, colorful CLI Yahtzee game for 1–4 players, built in Python with `rich`.
 
 ## Features
@@ -16,8 +20,22 @@ A professional-grade, colorful CLI Yahtzee game for 1–4 players, built in Pyth
 
 ## Installation
 
+### From PyPI
+
 ```bash
-git clone https://github.com/yourusername/yahtzee-li.git
+pip install yahtzee-li
+```
+
+Or with `uv`:
+
+```bash
+uv tool install yahtzee-li
+```
+
+### From source (development)
+
+```bash
+git clone https://github.com/carlmatt/yahtzee-li.git
 cd yahtzee-li
 uv sync
 ```
