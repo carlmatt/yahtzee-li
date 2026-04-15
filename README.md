@@ -76,7 +76,7 @@ make clean
 ## Scoring Reference
 
 | Category | Score |
-|---|---|
+| --- | --- |
 | Ones – Sixes | Sum of matching dice |
 | Three of a Kind | Sum of all dice (if ≥3 match) |
 | Four of a Kind | Sum of all dice (if ≥4 match) |

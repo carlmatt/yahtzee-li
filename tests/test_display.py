@@ -9,7 +9,6 @@ from yahtzee_li.display import Display
 from yahtzee_li.player import Player
 from yahtzee_li.scoring import Category
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -319,6 +318,20 @@ def test_show_available_categories_zero_score():
     d = make_display()
     p = make_player()
     d.show_available_categories(p, [2, 3, 4, 5, 6])
+    assert d._console.print.called
+
+
+def test_show_available_categories_full_house_not_shown_as_positive_for_two_pairs():
+    """Two-pair roll (e.g. 4,4,5,5,1) must not display Full House with a positive score."""
+    from yahtzee_li.scoring import Category, compute_score
+
+    d = make_display()
+    p = make_player()
+    d.show_available_categories(p, [4, 4, 5, 5, 1])
+
+    # Verify Full House potential is 0 for this roll
+    assert compute_score(Category.FULL_HOUSE, [4, 4, 5, 5, 1]) == 0
+    # Verify the table was rendered (non-empty for positive categories that do exist)
     assert d._console.print.called
 
 

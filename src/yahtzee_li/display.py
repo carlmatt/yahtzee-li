@@ -316,10 +316,24 @@ class Display:
         table.add_column("Category", min_width=18)
         table.add_column("Score", justify="right", min_width=5)
 
-        for idx, cat in enumerate(player.scorecard.available_categories(), start=1):
-            potential = compute_score(cat, values)
-            score_str = f"[bold green]{potential}[/bold green]" if potential > 0 else "[dim]0[/dim]"
-            table.add_row(str(idx), _CATEGORY_NAMES[cat], score_str)
+        scored = [
+            (idx, cat, compute_score(cat, values))
+            for idx, cat in enumerate(player.scorecard.available_categories(), start=1)
+        ]
+        positives = [(idx, cat, s) for idx, cat, s in scored if s > 0]
+        zeros = [(idx, cat) for idx, cat, s in scored if s == 0]
+
+        if positives:
+            for idx, cat, s in positives:
+                table.add_row(str(idx), _CATEGORY_NAMES[cat], f"[bold green]{s}[/bold green]")
+            if zeros:
+                table.add_section()
+                for idx, cat in zeros:
+                    table.add_row(str(idx), _CATEGORY_NAMES[cat], "[dim]0[/dim]", style="dim")
+        else:
+            # Forced zero-out turn — show all categories so the player can pick one.
+            for idx, cat, _ in scored:
+                table.add_row(str(idx), _CATEGORY_NAMES[cat], "[dim]0[/dim]")
 
         self._console.print(table)
 
