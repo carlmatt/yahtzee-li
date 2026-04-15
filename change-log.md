@@ -1,0 +1,88 @@
+# Change Log
+
+All notable changes to **yahtzee-li** are documented here.
+
+---
+
+## [Unreleased]
+
+---
+
+## [0.6.1] — 2026-04-15
+
+### Changed
+
+- `pyproject.toml` — added `authors`, `license`, `keywords`, `classifiers`, and `[project.urls]` for PyPI publication
+- `README.md` — added PyPI badges (version, Python version, license), PyPI installation instructions, and updated GitHub URLs
+
+---
+
+## [0.6.0] — 2026-04-14
+
+### Added
+
+- Phase 7: Polish & documentation
+  - `main.py` — play-again loop: after each game, prompts "Play again?" then "Keep the same players?"; keeps or re-creates `Player` list accordingly
+  - `scorecard.py` — `Scorecard.reset()` clears all scores and bonus count for same-player replay
+  - `display.py` — `prompt_play_again()` and `prompt_keep_players()` prompt methods with full input validation; farewell message now shown on normal exit as well as `KeyboardInterrupt`
+  - `README.md` — full usage instructions: installation, running, controls, scoring reference, and development commands
+
+---
+
+## [0.5.0] — 2026-04-14
+
+### Added
+
+- Phase 5: Entry point & integration
+  - `main.py` — minimal entry point: instantiates `Display`, prompts for player setup, builds `Player` list, creates `Game`, calls `game.run()`; handles `KeyboardInterrupt` gracefully
+  - `display.py` — added `show_farewell()` for clean exit messaging (upholds "no print() outside display.py" rule)
+
+---
+
+## [0.4.0] — 2026-04-14
+
+### Changed
+
+- Phase 4: Rich display layer
+  - `display.py` — full `Display` class replacing the print/input stub; uses `rich` for all output and input:
+    - Welcome banner rendered as a `Panel`
+    - Dice shown as ASCII-art `Panel` columns (green border = held, white = unheld)
+    - `show_scorecard` — `rich Table` with upper/lower sections, subtotal, bonus, Yahtzee bonus, and grand total rows; active player column highlighted in cyan
+    - `show_available_categories` — table of unfilled categories with potential scores (green if > 0)
+    - Turn header rendered as a `Rule`; Yahtzee bonus as a `Panel` notification
+    - Final scoreboard and winner announcement with ranked standings
+    - All input prompts use `Console.input`; `EOFError` safely re-raised as `KeyboardInterrupt`
+
+---
+
+## [0.3.0] — 2026-04-14
+
+### Added
+
+- Phase 3: Game engine
+  - `game.py` — `Game` class with full turn/round orchestration: `run()`, `_play_turn()`, `_handle_roll_phase()`, `_handle_yahtzee_bonus()`, `_handle_scoring_phase()`, `_compute_joker_score()`, `_is_joker_active()`, `_get_final_rankings()`; full official joker rule implemented
+  - `display.py` — `Display` stub (print/input-based) enabling manual testing before the rich layer (Phase 4)
+
+---
+
+## [0.2.0] — 2026-04-14
+
+### Added
+
+- Phase 2: Core data and scoring logic
+  - `dice.py` — `Die` dataclass and `Dice` class (roll, hold/unhold, reset, values, rolls_used)
+  - `scoring.py` — `Category` enum and all 13 pure scoring functions plus `compute_score` dispatcher
+  - `scorecard.py` — `Scorecard` class with upper/lower totals, upper bonus, Yahtzee bonus, `grand_total`, and `is_complete`; `ScorecardFillError` exception
+  - `player.py` — `Player` dataclass linking name and scorecard
+
+---
+
+## [0.1.0] — 2026-04-14
+
+### Added
+
+- Phase 1: Project setup
+  - `pyproject.toml` with project metadata, entry point, and dev dependencies
+  - `ruff.toml` with formatting and linting rules
+  - `src/yahtzee_li/__init__.py` package init
+  - Virtual environment with `rich` and `pytest`

@@ -1,0 +1,31 @@
+.PHONY: run test test-cov lint format fix check install clean
+
+run:
+	uv run yahtzee-li
+
+test:
+	uv run pytest
+
+test-cov:
+	uv run pytest --cov=yahtzee_li --cov-report=term-missing
+
+lint:
+	uv run ruff check
+
+format:
+	uv run ruff format
+
+fix:
+	uv run ruff check --fix
+	uv run ruff format
+
+check: lint test
+
+install:
+	uv sync
+
+clean:
+	find . -type d -name "__pycache__" -exec rm -rf {} +
+	find . -type d -name ".pytest_cache" -exec rm -rf {} +
+	find . -type f -name "*.pyc" -delete
+	rm -rf .coverage htmlcov/
