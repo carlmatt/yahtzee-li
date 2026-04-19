@@ -83,6 +83,18 @@ make check
 make clean
 ```
 
+### Pre-commit hooks
+
+This project uses [pre-commit](https://pre-commit.com/) to enforce code quality on every commit. The hooks run `ruff` (lint) and `ruff-format` automatically.
+
+```bash
+# Install the git hooks (once, after cloning)
+pre-commit install
+
+# Run all hooks manually against every file
+pre-commit run --all-files
+```
+
 ## How to Play
 
 1. Enter the number of players (1–4) and each player's name.
