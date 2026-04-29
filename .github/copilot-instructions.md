@@ -32,6 +32,13 @@
 - Use ruff format and ruff check for formatting and linting.
 - pytest is our preferred testing framework.
 
+## Tests
+
+- Tests are split into two folders: `tests/unit/` for focused, single-module tests (collaborators may be mocked freely) and `tests/integration/` for end-to-end tests that drive multiple real modules through a full flow.
+- Place new tests in the folder that matches their scope. If a change spans `Game` + `Scorecard` + `Dice` + `scoring`, write an integration test.
+- Integration tests are auto-marked with `@pytest.mark.integration`. Run only that tier with `pytest tests/integration` or `pytest -m integration`; run only unit tests with `pytest tests/unit` or `pytest -m "not integration"`.
+- Shared integration test doubles (`ScriptedDisplay`, `FixedRng`) live in `tests/integration/_fakes.py` — reuse them rather than building parallel mocks.
+
 ## Changes
 
 - If there is a change-log.md file in this project, it means that we wish to track changes to the project.

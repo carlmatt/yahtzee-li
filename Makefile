@@ -1,10 +1,16 @@
-.PHONY: run test test-cov lint format fix check install clean
+.PHONY: run test test-unit test-integration test-cov lint format fix check install clean
 
 run:
 	uv run yahtzee-li
 
 test:
 	uv run pytest
+
+test-unit:
+	uv run pytest tests/unit
+
+test-integration:
+	uv run pytest tests/integration
 
 test-cov:
 	uv run pytest --cov=yahtzee_li --cov-report=term-missing
