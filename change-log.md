@@ -4,7 +4,16 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
-## [Unreleased]
+## [0.6.2] - 2026-04-29
+
+### Added
+
+- Integration test tier (`tests/integration/`) covering full game flows, the joker rule, the Yahtzee bonus loop, and the `main()` play-again loop. Existing tests moved to `tests/unit/`.
+- `tests/integration/_fakes.py` — shared `ScriptedDisplay` and `FixedRng` doubles for end-to-end tests
+- `tests/integration/conftest.py` — auto-marks every test under `tests/integration/` with `@pytest.mark.integration`
+- `pyproject.toml` — registers the `integration` pytest marker
+- `Makefile` — `test-unit` and `test-integration` shortcuts
+- `CLAUDE.md`, `README.md`, `.github/copilot-instructions.md` — documentation for the split test layout
 
 ---
 

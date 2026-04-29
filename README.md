@@ -61,8 +61,12 @@ make install
 # Run the game
 make run
 
-# Run the test suite
+# Run the full test suite (unit + integration)
 make test
+
+# Run only one tier
+make test-unit
+make test-integration
 
 # Run tests with coverage report
 make test-cov
@@ -82,6 +86,13 @@ make check
 # Remove cache and build artifacts
 make clean
 ```
+
+### Tests
+
+Tests are organised into two folders:
+
+- `tests/unit/` — fast unit tests that mock collaborators and cover individual modules.
+- `tests/integration/` — end-to-end tests that drive a real `Game` through full flows using a scripted `Display` double and a deterministic dice RNG. Tests in this folder are auto-marked with `@pytest.mark.integration`, so you can also run them via `pytest -m integration`.
 
 ### Pre-commit hooks
 

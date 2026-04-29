@@ -39,6 +39,9 @@ packages = ["src/yahtzee_li"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "integration: end-to-end tests that exercise multiple modules together",
+]
 
 [dependency-groups]
 dev = [
