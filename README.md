@@ -80,7 +80,10 @@ make lint
 # Format only
 make format
 
-# Lint + test
+# Type check (Astral's ty)
+make typecheck
+
+# Lint + typecheck + test
 make check
 
 # Remove cache and build artifacts

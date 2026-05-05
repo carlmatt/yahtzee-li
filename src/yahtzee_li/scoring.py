@@ -1,6 +1,7 @@
 """Pure scoring functions for all Yahtzee categories."""
 
 from collections import Counter
+from collections.abc import Callable
 from enum import Enum, auto
 
 
@@ -222,7 +223,7 @@ def compute_score(category: Category, values: list[int]) -> int:
     if category in _UPPER_FACE:
         return score_upper(values, _UPPER_FACE[category])
 
-    dispatch: dict[Category, object] = {
+    dispatch: dict[Category, Callable[[list[int]], int]] = {
         Category.THREE_OF_A_KIND: score_three_of_a_kind,
         Category.FOUR_OF_A_KIND: score_four_of_a_kind,
         Category.FULL_HOUSE: score_full_house,
@@ -231,4 +232,4 @@ def compute_score(category: Category, values: list[int]) -> int:
         Category.YAHTZEE: score_yahtzee,
         Category.CHANCE: score_chance,
     }
-    return dispatch[category](values)  # type: ignore[operator]
+    return dispatch[category](values)

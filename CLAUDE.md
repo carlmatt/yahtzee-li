@@ -32,10 +32,13 @@ uv run pytest --cov=yahtzee_li --cov-report=term-missing
 uv run ruff check
 uv run ruff check --fix && uv run ruff format
 
-# Makefile shortcuts: make install | run | test | test-unit | test-integration | test-cov | lint | fix | check | clean
+# Type check
+uv run ty check
+
+# Makefile shortcuts: make install | run | test | test-unit | test-integration | test-cov | lint | fix | typecheck | check | clean
 ```
 
-Pre-commit hooks run ruff check + format on every commit. After editing any Python file, run `ruff format` and `ruff check --fix`.
+Pre-commit hooks run ruff check + format on every commit. After editing any Python file, run `ruff format`, `ruff check --fix`, and `ty check`.
 
 ## Architecture
 

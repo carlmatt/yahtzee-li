@@ -1,4 +1,4 @@
-.PHONY: run test test-unit test-integration test-cov lint format fix check install clean
+.PHONY: run test test-unit test-integration test-cov lint format fix typecheck check install clean
 
 run:
 	uv run yahtzee-li
@@ -25,7 +25,10 @@ fix:
 	uv run ruff check --fix
 	uv run ruff format
 
-check: lint test
+typecheck:
+	uv run ty check
+
+check: lint typecheck test
 
 install:
 	uv sync
