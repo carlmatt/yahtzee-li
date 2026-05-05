@@ -4,6 +4,18 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [0.6.3] - 2026-05-05
+
+### Added
+
+- Static type checking with [Astral's `ty`](https://github.com/astral-sh/ty)
+  - `pyproject.toml` — `[tool.ty]` configuration; `ty` added to the `dev` dependency group; tests scope relaxes mock/duck-typing rules so the `src/` tree stays strict
+  - `Makefile` — `typecheck` target; `check` now runs lint + typecheck + tests
+  - `.github/workflows/ci.yml` — `ty check` step in the CI pipeline
+  - `scoring.py` — `compute_score` dispatch table now uses `Callable[[list[int]], int]` instead of `dict[..., object]`, removing the `# type: ignore` workaround
+
+---
+
 ## [0.6.2] - 2026-04-29
 
 ### Added
