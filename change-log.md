@@ -4,7 +4,7 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
-## [Unreleased]
+## [0.6.3] - 2026-05-05
 
 ### Added
 
