@@ -43,7 +43,7 @@ class ScriptedDisplay:
     Every ``show_*`` method is a silent no-op or counter; every ``prompt_*``
     method pops its answer from a per-method iterator. When a script is
     exhausted, the display falls back to a safe default (stop rolling, pick
-    the first available category, refuse to play again, etc.) so a test
+    the first playable category, refuse to play again, etc.) so a test
     that under-specifies its script still terminates.
     """
 
@@ -100,11 +100,11 @@ class ScriptedDisplay:
     ) -> list[int] | None:
         return next(self._hold_iter, None)
 
-    def prompt_category_selection(self, player: Player, _values: list[int]) -> Category:
+    def prompt_category_selection(self, player: Player, values: list[int]) -> Category:
         try:
             return next(self._cat_iter)
         except StopIteration:
-            return player.scorecard.available_categories()[0]
+            return player.scorecard.playable_categories(values)[0]
 
     def show_score_recorded(self, player: Player, category: Category, score: int) -> None:
         self.score_records.append((player.name, category, score))

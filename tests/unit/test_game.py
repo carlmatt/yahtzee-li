@@ -1,4 +1,4 @@
-"""Tests for game.py — Game orchestration, turn cycle, rankings, joker rule."""
+"""Tests for game.py — Game orchestration, turn cycle, rankings."""
 
 from unittest.mock import MagicMock, patch
 
@@ -55,44 +55,6 @@ def test_final_rankings_equal_scores_stable():
         p.scorecard.fill(Category.CHANCE, 15)
     ranked = game._get_final_rankings()
     assert len(ranked) == 2
-
-
-# ---------------------------------------------------------------------------
-# _is_joker_active
-# ---------------------------------------------------------------------------
-
-
-def test_joker_not_active_without_yahtzee():
-    game, players, _ = make_game(1)
-    # Not a Yahtzee roll
-    assert game._is_joker_active(players[0], [1, 2, 3, 4, 5]) is False
-
-
-def test_joker_not_active_when_yahtzee_not_filled():
-    game, players, _ = make_game(1)
-    # All 5s but Yahtzee category not yet scored
-    assert game._is_joker_active(players[0], [5, 5, 5, 5, 5]) is False
-
-
-def test_joker_not_active_when_yahtzee_scored_zero():
-    game, players, _ = make_game(1)
-    players[0].scorecard.fill(Category.YAHTZEE, 0)
-    # Yahtzee was zeroed out, not scored at 50
-    assert game._is_joker_active(players[0], [5, 5, 5, 5, 5]) is False
-
-
-def test_joker_not_active_when_upper_cat_open():
-    game, players, _ = make_game(1)
-    players[0].scorecard.fill(Category.YAHTZEE, 50)
-    # FIVES is still open — joker not active
-    assert game._is_joker_active(players[0], [5, 5, 5, 5, 5]) is False
-
-
-def test_joker_active_when_yahtzee_scored_and_upper_filled():
-    game, players, _ = make_game(1)
-    players[0].scorecard.fill(Category.YAHTZEE, 50)
-    players[0].scorecard.fill(Category.FIVES, 25)
-    assert game._is_joker_active(players[0], [5, 5, 5, 5, 5]) is True
 
 
 # ---------------------------------------------------------------------------
@@ -299,40 +261,3 @@ def test_handle_scoring_phase_fills_selected_category():
     assert players[0].scorecard.is_filled(Category.CHANCE)
     display.show_available_categories.assert_called_once()
     display.show_score_recorded.assert_called_once()
-
-
-# ---------------------------------------------------------------------------
-# _compute_joker_score — joker active paths
-# ---------------------------------------------------------------------------
-
-
-def test_compute_joker_score_joker_active_fixed_full_house():
-    game, players, _ = make_game(1)
-    players[0].scorecard.fill(Category.YAHTZEE, 50)
-    players[0].scorecard.fill(Category.SIXES, 30)
-    score = game._compute_joker_score(players[0], Category.FULL_HOUSE, [6, 6, 6, 6, 6])
-    assert score == 25
-
-
-def test_compute_joker_score_joker_active_fixed_small_straight():
-    game, players, _ = make_game(1)
-    players[0].scorecard.fill(Category.YAHTZEE, 50)
-    players[0].scorecard.fill(Category.FIVES, 25)
-    score = game._compute_joker_score(players[0], Category.SMALL_STRAIGHT, [5, 5, 5, 5, 5])
-    assert score == 30
-
-
-def test_compute_joker_score_joker_active_fixed_large_straight():
-    game, players, _ = make_game(1)
-    players[0].scorecard.fill(Category.YAHTZEE, 50)
-    players[0].scorecard.fill(Category.FOURS, 20)
-    score = game._compute_joker_score(players[0], Category.LARGE_STRAIGHT, [4, 4, 4, 4, 4])
-    assert score == 40
-
-
-def test_compute_joker_score_joker_active_non_fixed_uses_compute():
-    game, players, _ = make_game(1)
-    players[0].scorecard.fill(Category.YAHTZEE, 50)
-    players[0].scorecard.fill(Category.SIXES, 30)
-    score = game._compute_joker_score(players[0], Category.CHANCE, [6, 6, 6, 6, 6])
-    assert score == 30  # sum of [6,6,6,6,6]

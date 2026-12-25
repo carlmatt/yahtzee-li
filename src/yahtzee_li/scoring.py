@@ -33,9 +33,23 @@ _UPPER_FACE: dict[Category, int] = {
     Category.SIXES: 6,
 }
 
+_FACE_TO_UPPER: dict[int, Category] = {face: cat for cat, face in _UPPER_FACE.items()}
+
+# Joker rule: these score their fixed value even though the dice don't qualify.
+_JOKER_FIXED_SCORES: dict[Category, int] = {
+    Category.FULL_HOUSE: 25,
+    Category.SMALL_STRAIGHT: 30,
+    Category.LARGE_STRAIGHT: 40,
+}
+
 # ------------------------------------------------------------------
 # Upper section
 # ------------------------------------------------------------------
+
+
+def upper_category(face: int) -> Category:
+    """Return the upper-section category matching *face* (1-6)."""
+    return _FACE_TO_UPPER[face]
 
 
 def score_upper(values: list[int], face: int) -> int:
@@ -122,10 +136,9 @@ def score_full_house(values: list[int]) -> int:
 
 
 def score_small_straight(values: list[int]) -> int:
-    """30 points if exactly 4 sequential values are present, else 0.
+    """30 points if at least 4 sequential values are present, else 0.
 
-    A Large Straight (5 sequential) does not qualify — use
-    :func:`score_large_straight` for that.
+    A Large Straight contains 4 sequential values, so it also qualifies.
 
     Parameters
     ----------
@@ -138,9 +151,6 @@ def score_small_straight(values: list[int]) -> int:
         30 or 0.
     """
     unique = set(values)
-    # A Large Straight supersedes a Small Straight.
-    if unique in ({1, 2, 3, 4, 5}, {2, 3, 4, 5, 6}):
-        return 0
     sequences = ({1, 2, 3, 4}, {2, 3, 4, 5}, {3, 4, 5, 6})
     if any(seq.issubset(unique) for seq in sequences):
         return 30
@@ -205,7 +215,7 @@ def score_chance(values: list[int]) -> int:
 # ------------------------------------------------------------------
 
 
-def compute_score(category: Category, values: list[int]) -> int:
+def compute_score(category: Category, values: list[int], *, joker: bool = False) -> int:
     """Route *values* to the correct scoring function for *category*.
 
     Parameters
@@ -214,12 +224,18 @@ def compute_score(category: Category, values: list[int]) -> int:
         The category to score.
     values : list[int]
         The current dice values (length 5, each 1-6).
+    joker : bool
+        Whether the roll is a joker, which gives Full House and the
+        straights their fixed values.
 
     Returns
     -------
     int
         The score for the given category and dice values.
     """
+    if joker and category in _JOKER_FIXED_SCORES:
+        return _JOKER_FIXED_SCORES[category]
+
     if category in _UPPER_FACE:
         return score_upper(values, _UPPER_FACE[category])
 

@@ -3,13 +3,14 @@
 from rich import box
 from rich.columns import Columns
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 from rich.rule import Rule
 from rich.table import Table
 
 from yahtzee_li.dice import Dice
 from yahtzee_li.player import Player
-from yahtzee_li.scoring import Category, compute_score
+from yahtzee_li.scoring import Category
 
 _CATEGORY_NAMES: dict[Category, str] = {
     Category.ONES: "Ones",
@@ -94,7 +95,7 @@ class Display:
                 ).strip()
             except EOFError as err:
                 raise KeyboardInterrupt from err
-            if raw.isdigit() and 1 <= int(raw) <= 4:
+            if raw.isdecimal() and 1 <= int(raw) <= 4:
                 return int(raw)
             self.show_error("Please enter a number between 1 and 4.")
 
@@ -143,7 +144,7 @@ class Display:
         self._console.print()
         self._console.print(
             Rule(
-                f"[bold magenta]{player.name}[/bold magenta]"
+                f"[bold magenta]{escape(player.name)}[/bold magenta]"
                 f"  [dim]Round {round_num}/{total_rounds}[/dim]",
                 style="magenta",
             )
@@ -211,7 +212,7 @@ class Display:
             if raw == "":
                 return []
             parts = [p.strip() for p in raw.split(",")]
-            if all(p.isdigit() and 1 <= int(p) <= 5 for p in parts):
+            if all(p.isdecimal() and 1 <= int(p) <= 5 for p in parts):
                 return [int(p) - 1 for p in parts]
             self.show_error(
                 "Enter numbers 1-5 separated by commas, 'd' to stop, or Enter for none."
@@ -242,7 +243,8 @@ class Display:
         table.add_column("Category", style="dim", min_width=16, no_wrap=True)
         for player in players:
             is_active = player is active_player
-            header = f"[bold cyan]{player.name}[/bold cyan]" if is_active else player.name
+            name = escape(player.name)
+            header = f"[bold cyan]{name}[/bold cyan]" if is_active else name
             col_style = "bold cyan" if is_active else ""
             table.add_column(header, style=col_style, justify="right", min_width=5, no_wrap=True)
 
@@ -296,7 +298,7 @@ class Display:
         self._console.print(table)
 
     def show_available_categories(self, player: Player, values: list[int]) -> None:
-        """Render a table of unfilled categories with potential scores.
+        """Render a table of playable categories with potential scores.
 
         Parameters
         ----------
@@ -308,7 +310,7 @@ class Display:
         table = Table(
             show_header=True,
             header_style="bold",
-            title=f"[bold cyan]Available Categories — {player.name}[/bold cyan]",
+            title=f"[bold cyan]Available Categories — {escape(player.name)}[/bold cyan]",
             box=None,
             expand=False,
         )
@@ -317,8 +319,10 @@ class Display:
         table.add_column("Score", justify="right", min_width=5)
 
         scored = [
-            (idx, cat, compute_score(cat, values))
-            for idx, cat in enumerate(player.scorecard.available_categories(), start=1)
+            (idx, cat, score)
+            for idx, (cat, score) in enumerate(
+                player.scorecard.potential_scores(values).items(), start=1
+            )
         ]
         positives = [(idx, cat, s) for idx, cat, s in scored if s > 0]
         zeros = [(idx, cat) for idx, cat, s in scored if s == 0]
@@ -335,6 +339,8 @@ class Display:
             for idx, cat, _ in scored:
                 table.add_row(str(idx), _CATEGORY_NAMES[cat], "[dim]0[/dim]")
 
+        if player.scorecard.is_joker(values):
+            self._console.print("[yellow]Joker rule: your choice of category is limited.[/yellow]")
         self._console.print(table)
 
     def prompt_category_selection(self, player: Player, values: list[int]) -> Category:
@@ -352,7 +358,7 @@ class Display:
         Category
             The selected category.
         """
-        cats = player.scorecard.available_categories()
+        cats = player.scorecard.playable_categories(values)
         while True:
             try:
                 raw = self._console.input(
@@ -360,7 +366,7 @@ class Display:
                 ).strip()
             except EOFError as err:
                 raise KeyboardInterrupt from err
-            if raw.isdigit() and 1 <= int(raw) <= len(cats):
+            if raw.isdecimal() and 1 <= int(raw) <= len(cats):
                 return cats[int(raw) - 1]
             self.show_error(f"Please enter a number between 1 and {len(cats)}.")
 
@@ -381,7 +387,7 @@ class Display:
             The recorded score.
         """
         self._console.print(
-            f"  [bold]{player.name}[/bold] scored "
+            f"  [bold]{escape(player.name)}[/bold] scored "
             f"[bold yellow]{score}[/bold yellow] pts in "
             f"[cyan]{_CATEGORY_NAMES[category]}[/cyan]."
         )
@@ -396,7 +402,7 @@ class Display:
         """
         self._console.print(
             Panel.fit(
-                f"[bold yellow]*** YAHTZEE BONUS! +100 for {player.name} ***[/bold yellow]",
+                f"[bold yellow]*** YAHTZEE BONUS! +100 for {escape(player.name)} ***[/bold yellow]",
                 border_style="bold yellow",
             )
         )
@@ -431,10 +437,13 @@ class Display:
 
         tied = [p for p in ranked if p.scorecard.grand_total() == top_score]
         if len(tied) > 1:
-            names = " & ".join(p.name for p in tied)
+            names = " & ".join(escape(p.name) for p in tied)
             msg = f"[bold yellow]It's a tie! {names} — {top_score} pts[/bold yellow]"
         else:
-            msg = f"[bold yellow]*** {winner.name} wins with {top_score} points! ***[/bold yellow]"
+            msg = (
+                f"[bold yellow]*** {escape(winner.name)} wins with"
+                f" {top_score} points! ***[/bold yellow]"
+            )
 
         self._console.print()
         self._console.print(Panel.fit(msg, border_style="bold yellow", padding=(1, 4)))
@@ -445,7 +454,7 @@ class Display:
             for rank, player in enumerate(ranked, start=1):
                 medal = medals[rank - 1] if rank <= len(medals) else "   "
                 self._console.print(
-                    f"  {medal} [bold]{rank}.[/bold] {player.name}"
+                    f"  {medal} [bold]{rank}.[/bold] {escape(player.name)}"
                     f" — [yellow]{player.scorecard.grand_total()}[/yellow] pts"
                 )
 

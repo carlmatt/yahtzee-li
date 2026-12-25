@@ -1,7 +1,14 @@
 """Joker-rule integration tests — Game + Scorecard + scoring working together."""
 
+import io
+from unittest.mock import patch
+
+import pytest
+from rich.console import Console
+
 from tests.integration._fakes import FixedRng, ScriptedDisplay
 from yahtzee_li.dice import Dice
+from yahtzee_li.display import Display
 from yahtzee_li.game import Game
 from yahtzee_li.player import Player
 from yahtzee_li.scoring import Category
@@ -45,30 +52,39 @@ def test_joker_large_straight_uses_fixed_40() -> None:
     assert player.scorecard.scores[Category.LARGE_STRAIGHT] == 40
 
 
-def test_joker_inactive_when_matching_upper_open_scores_zero() -> None:
-    """Yahtzee scored at 50 but matching upper still open -> joker NOT active.
-
-    The dice (all 4s) don't form a real full house, so the score is 0 — and
-    the player must zero out a category instead of getting the fixed 25.
-    """
-    game, player = _make_game([Category.FULL_HOUSE], face=4)
-    player.scorecard.fill(Category.YAHTZEE, 50)
-    # FOURS deliberately left open
-
-    game._play_turn(player)
-
-    assert player.scorecard.scores[Category.FULL_HOUSE] == 0
-
-
-def test_joker_inactive_when_yahtzee_zeroed_out() -> None:
-    """A zeroed-out Yahtzee category does not enable the joker rule."""
+def test_joker_applies_when_yahtzee_zeroed_out_but_gives_no_bonus() -> None:
+    """A zeroed-out Yahtzee box enables the joker rule, but not the +100 bonus."""
     game, player = _make_game([Category.FULL_HOUSE], face=3)
     player.scorecard.fill(Category.YAHTZEE, 0)
     player.scorecard.fill(Category.THREES, 15)
 
     game._play_turn(player)
 
-    assert player.scorecard.scores[Category.FULL_HOUSE] == 0
+    assert player.scorecard.scores[Category.FULL_HOUSE] == 25
+    assert player.scorecard.yahtzee_bonus_count == 0
+
+
+@pytest.mark.parametrize("sixes_filled", [True, False])
+def test_menu_score_matches_recorded_score(sixes_filled: bool) -> None:
+    """With the real Display, option N in the menu records the score it showed."""
+    player = Player(name="Joker")
+    player.scorecard.fill(Category.YAHTZEE, 50)
+    if sixes_filled:
+        player.scorecard.fill(Category.SIXES, 30)
+        choice, category, score = "5", Category.LARGE_STRAIGHT, 40
+    else:
+        choice, category, score = "1", Category.SIXES, 30
+
+    display = Display()
+    output = io.StringIO()
+    display._console = Console(file=output, width=100)
+    game = Game(players=[player], display=display)
+    with patch.object(display._console, "input", return_value=choice):
+        game._handle_scoring_phase(player, [6] * 5)
+
+    menu_row = next(ln for ln in output.getvalue().splitlines() if ln.split()[:1] == [choice])
+    assert menu_row.split()[-1] == str(score)
+    assert player.scorecard.scores[category] == score
 
 
 def test_joker_chance_uses_real_score_not_fixed() -> None:
