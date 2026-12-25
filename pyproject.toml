@@ -1,6 +1,6 @@
 [project]
 name = "yahtzee-li"
-version = "0.6.3"
+version = "0.6.4"
 description = "A professional-grade, colorful CLI Yahtzee game for 1-4 players"
 readme = "README.md"
 requires-python = ">=3.12"

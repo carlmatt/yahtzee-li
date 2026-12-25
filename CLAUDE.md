@@ -45,10 +45,10 @@ Pre-commit hooks run ruff check + format on every commit. After editing any Pyth
 `src/yahtzee_li/` is split into six modules with strict separation of concerns:
 
 - **scoring.py** — Pure, stateless scoring functions. `Category` enum + `compute_score(category, values)` dispatcher. No side effects; all logic is deterministic and fully unit-tested.
-- **scorecard.py** — `Scorecard` class tracking one player's scores. Computes upper bonus (+35 if upper ≥ 63), Yahtzee bonus total (100× extra Yahtzees), and grand total. `fill()` raises `ScorecardFillError` if a category is already filled.
+- **scorecard.py** — `Scorecard` class tracking one player's scores. Computes upper bonus (+35 if upper ≥ 63), Yahtzee bonus total (100× extra Yahtzees), and grand total. `fill()` raises `ScorecardFillError` if a category is already filled. Also implements the official joker rule: `playable_categories()` and `potential_scores()` are the single source of legal choices and their scores, used by both the menu and the game.
 - **dice.py** — `Dice` (5 dice) and `Die` (value + held flag). `roll()` skips held dice; supports seeded RNG for deterministic tests.
 - **player.py** — `Player` dataclass: `name` + `scorecard`.
-- **game.py** — `Game` state machine. Runs 13 rounds, orchestrates up to 3 rolls per turn, awards Yahtzee bonuses, and implements the official joker rule (when Yahtzee category is filled and matching upper category is also filled, Full House/Small Straight/Large Straight use their fixed point values).
+- **game.py** — `Game` state machine. Runs 13 rounds, orchestrates up to 3 rolls per turn, and awards Yahtzee bonuses.
 - **display.py** — All terminal I/O via `rich`. No other module calls `print()` or `input()`. Centralizing UI here makes the rest of the code easy to test.
 
 Data flow: `main.py` → creates `Player` instances → passes to `Game.run()` → `Game` calls `Display` for input/output and writes scores to each `Player`'s `Scorecard`.

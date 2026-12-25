@@ -1,6 +1,7 @@
 """Scorecard model with bonus logic and totals for yahtzee-li."""
 
-from yahtzee_li.scoring import Category, compute_score
+from yahtzee_li import scoring
+from yahtzee_li.scoring import Category
 
 _UPPER_CATEGORIES: frozenset[Category] = frozenset(
     {
@@ -104,8 +105,48 @@ class Scorecard:
         """Return the list of unfilled categories in canonical order."""
         return [cat for cat in _ALL_CATEGORIES if self.scores[cat] is None]
 
+    def is_joker(self, values: list[int]) -> bool:
+        """Return True if *values* is a Yahtzee and the Yahtzee box is already filled.
+
+        The box may hold 50 or 0; only the Yahtzee bonus requires a 50.
+
+        Parameters
+        ----------
+        values : list[int]
+            Current dice values.
+        """
+        return scoring.score_yahtzee(values) > 0 and self.is_filled(Category.YAHTZEE)
+
+    def playable_categories(self, values: list[int]) -> list[Category]:
+        """Return the categories *values* may be scored in, in canonical order.
+
+        Normally that is every unfilled category. A joker must go in the
+        matching upper box if it is open, otherwise in any open lower box,
+        and only then in another upper box (scoring 0).
+
+        Parameters
+        ----------
+        values : list[int]
+            Current dice values.
+
+        Returns
+        -------
+        list[Category]
+            Categories the player may choose from.
+        """
+        available = self.available_categories()
+        if not self.is_joker(values):
+            return available
+
+        matching_upper = scoring.upper_category(values[0])
+        if matching_upper in available:
+            return [matching_upper]
+
+        open_lower = [cat for cat in available if cat in _LOWER_CATEGORIES]
+        return open_lower or available
+
     def potential_scores(self, values: list[int]) -> dict[Category, int]:
-        """Compute potential scores for all unfilled categories.
+        """Compute the score for every category *values* may be scored in.
 
         Parameters
         ----------
@@ -115,9 +156,13 @@ class Scorecard:
         Returns
         -------
         dict[Category, int]
-            Mapping of unfilled category → score if selected now.
+            Mapping of playable category → score if selected now.
         """
-        return {cat: compute_score(cat, values) for cat in self.available_categories()}
+        joker = self.is_joker(values)
+        return {
+            cat: scoring.compute_score(cat, values, joker=joker)
+            for cat in self.playable_categories(values)
+        }
 
     # ------------------------------------------------------------------
     # Totals

@@ -1,8 +1,10 @@
 """Tests for display.py — Rich-based display layer."""
 
+import io
 from unittest.mock import MagicMock
 
 import pytest
+from rich.console import Console
 
 from yahtzee_li.dice import Dice
 from yahtzee_li.display import Display
@@ -519,3 +521,43 @@ def test_prompt_keep_players_eof_raises_keyboard_interrupt():
     d._console.input.side_effect = EOFError()
     with pytest.raises(KeyboardInterrupt):
         d.prompt_keep_players()
+
+
+# ---------------------------------------------------------------------------
+# Untrusted input
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("name", ["[/x]", "[red]", "Al [bob]", "Al\\"])
+def test_player_names_are_not_parsed_as_markup(name):
+    d = Display()
+    player, rival = make_player(name), make_player("Rival")
+    calls = [
+        lambda: d.show_turn_header(player, 1, 13),
+        lambda: d.show_scorecard([player], player),
+        lambda: d.show_scorecard([player], None),
+        lambda: d.show_available_categories(player, [1, 2, 3, 4, 5]),
+        lambda: d.show_score_recorded(player, Category.CHANCE, 15),
+        lambda: d.show_yahtzee_bonus(player),
+        lambda: d.show_winner([player, rival]),
+    ]
+    for tied in (True, False):
+        if not tied:
+            player.scorecard.fill(Category.CHANCE, 15)
+        for call in calls:
+            output = io.StringIO()
+            d._console = Console(file=output, width=120)
+            call()
+            assert name in output.getvalue()
+            assert "[/bold" not in output.getvalue()
+
+
+def test_prompts_reject_non_decimal_digits():
+    """Characters like superscript two pass str.isdigit() but crash int()."""
+    d = make_display()
+    d._console.input.side_effect = ["²", "2"]
+    assert d.prompt_player_count() == 2
+    d._console.input.side_effect = ["²", "2"]
+    assert d.prompt_hold_selection(make_dice(), 2) == [1]
+    d._console.input.side_effect = ["²", "2"]
+    assert d.prompt_category_selection(make_player(), [1, 2, 3, 4, 6]) is Category.TWOS

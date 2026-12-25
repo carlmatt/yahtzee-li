@@ -4,6 +4,17 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [0.6.4] - 2026-12-25
+
+### Fixed
+
+- `scoring.py` — a large straight now also scores 30 as a Small Straight
+- `scoring.py`, `scorecard.py`, `game.py` — full official joker rule: it also applies when the Yahtzee box holds 0, and the matching upper category must be used while it is open
+- `display.py` — the category menu lists only legal choices and shows joker scores
+- `display.py` — player names containing `rich` markup, and digits such as `²` at prompts, no longer crash the game
+
+---
+
 ## [0.6.3] - 2026-05-05
 
 ### Added

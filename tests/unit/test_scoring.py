@@ -133,14 +133,14 @@ def test_small_straight_no_sequence_returns_zero():
     assert score_small_straight([1, 2, 4, 5, 6]) == 0
 
 
-def test_small_straight_large_straight_does_not_count():
-    """A large straight does NOT score as a small straight."""
-    assert score_small_straight([1, 2, 3, 4, 5]) == 0
+def test_small_straight_accepts_large_straight_12345():
+    """A large straight contains a small straight, so it scores 30."""
+    assert score_small_straight([1, 2, 3, 4, 5]) == 30
 
 
-def test_small_straight_large_straight_2345_does_not_count():
-    """A large straight (2-6) does NOT score as a small straight."""
-    assert score_small_straight([2, 3, 4, 5, 6]) == 0
+def test_small_straight_accepts_large_straight_23456():
+    """A large straight (2-6) contains a small straight, so it scores 30."""
+    assert score_small_straight([2, 3, 4, 5, 6]) == 30
 
 
 # ---------------------------------------------------------------------------

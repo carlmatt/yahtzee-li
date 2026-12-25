@@ -89,6 +89,64 @@ def test_potential_scores_values_are_ints():
 
 
 # ---------------------------------------------------------------------------
+# joker rule
+# ---------------------------------------------------------------------------
+
+UPPER = [
+    Category.ONES,
+    Category.TWOS,
+    Category.THREES,
+    Category.FOURS,
+    Category.FIVES,
+    Category.SIXES,
+]
+
+
+def test_not_joker_without_five_of_a_kind():
+    sc = Scorecard()
+    sc.fill(Category.YAHTZEE, 50)
+    assert sc.is_joker([5, 5, 5, 5, 4]) is False
+
+
+def test_not_joker_while_yahtzee_box_is_open():
+    sc = Scorecard()
+    assert sc.is_joker([5] * 5) is False
+    assert sc.playable_categories([5] * 5) == sc.available_categories()
+
+
+@pytest.mark.parametrize("yahtzee_score", [50, 0])
+def test_joker_must_use_matching_upper_when_open(yahtzee_score):
+    sc = Scorecard()
+    sc.fill(Category.YAHTZEE, yahtzee_score)
+    assert sc.potential_scores([5] * 5) == {Category.FIVES: 25}
+
+
+@pytest.mark.parametrize("yahtzee_score", [50, 0])
+def test_joker_scores_lower_section_when_matching_upper_filled(yahtzee_score):
+    sc = Scorecard()
+    sc.fill(Category.YAHTZEE, yahtzee_score)
+    sc.fill(Category.FIVES, 15)
+    assert sc.potential_scores([5] * 5) == {
+        Category.THREE_OF_A_KIND: 25,
+        Category.FOUR_OF_A_KIND: 25,
+        Category.FULL_HOUSE: 25,
+        Category.SMALL_STRAIGHT: 30,
+        Category.LARGE_STRAIGHT: 40,
+        Category.CHANCE: 25,
+    }
+
+
+def test_joker_zeroes_other_upper_when_lower_section_full():
+    sc = Scorecard()
+    for cat in sc.available_categories():
+        if cat not in UPPER:
+            sc.fill(cat, 0)
+    sc.fill(Category.FIVES, 15)
+    potentials = sc.potential_scores([5] * 5)
+    assert potentials == {cat: 0 for cat in UPPER if cat is not Category.FIVES}
+
+
+# ---------------------------------------------------------------------------
 # upper_subtotal and upper_bonus
 # ---------------------------------------------------------------------------
 

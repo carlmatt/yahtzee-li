@@ -21,7 +21,7 @@ def test_first_yahtzee_does_not_grant_bonus() -> None:
 
 
 def test_second_yahtzee_grants_bonus() -> None:
-    display = ScriptedDisplay(category_choices=[Category.CHANCE], hold_choices=[None])
+    display = ScriptedDisplay(category_choices=[Category.SIXES], hold_choices=[None])
     player = Player(name="Y")
     player.scorecard.fill(Category.YAHTZEE, 50)
     game = Game(players=[player], display=display)
