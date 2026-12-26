@@ -4,6 +4,26 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [0.6.5] - 2026-12-26
+
+### Added
+
+- Python 3.15 support: classifier in `pyproject.toml`, and CI now runs the tests on Python 3.12–3.15
+
+### Fixed
+
+- `display.py` — tied players share the same rank in the final standings
+
+### Changed
+
+- `scoring.py` — single definition of the upper and lower category lists, used by `scorecard.py` and `display.py`
+- `display.py` — yes/no prompts share one helper
+- `game.py` — removed the unused `_get_final_rankings`
+- `.github/workflows/publish.yml` — runs `ty check` before publishing
+- `README.md`, `.github/copilot-instructions.md` — corrected the virtual environment path and Python version
+
+---
+
 ## [0.6.4] - 2026-12-25
 
 ### Fixed

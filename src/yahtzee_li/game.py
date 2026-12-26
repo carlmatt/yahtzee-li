@@ -103,13 +103,3 @@ class Game:
         score = player.scorecard.potential_scores(values)[category]
         player.scorecard.fill(category, score)
         self._display.show_score_recorded(player, category, score)
-
-    def _get_final_rankings(self) -> list[Player]:
-        """Return players sorted by grand total, highest first.
-
-        Returns
-        -------
-        list[Player]
-            Players in descending score order.
-        """
-        return sorted(self.players, key=lambda p: p.scorecard.grand_total(), reverse=True)

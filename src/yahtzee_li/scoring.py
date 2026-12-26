@@ -23,6 +23,25 @@ class Category(Enum):
     CHANCE = auto()
 
 
+UPPER_CATEGORIES: tuple[Category, ...] = (
+    Category.ONES,
+    Category.TWOS,
+    Category.THREES,
+    Category.FOURS,
+    Category.FIVES,
+    Category.SIXES,
+)
+
+LOWER_CATEGORIES: tuple[Category, ...] = (
+    Category.THREE_OF_A_KIND,
+    Category.FOUR_OF_A_KIND,
+    Category.FULL_HOUSE,
+    Category.SMALL_STRAIGHT,
+    Category.LARGE_STRAIGHT,
+    Category.YAHTZEE,
+    Category.CHANCE,
+)
+
 # Mapping from upper-section categories to their face value
 _UPPER_FACE: dict[Category, int] = {
     Category.ONES: 1,

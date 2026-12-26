@@ -48,7 +48,7 @@ uv sync
 uv run yahtzee-li
 
 # Or activate the venv first
-source venv/bin/activate
+source .venv/bin/activate
 yahtzee-li
 ```
 

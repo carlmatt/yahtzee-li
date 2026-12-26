@@ -7,8 +7,8 @@ on:
         branches: [main]
 
 jobs:
-    test:
-        name: Test & Lint
+    lint:
+        name: Lint & type check
         runs-on: ubuntu-latest
 
         steps:
@@ -34,5 +34,41 @@ jobs:
             - name: Type check (ty)
               run: uv run ty check
 
+    test:
+        name: Test (Python ${{ matrix.python-version }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                python-version: ["3.12", "3.13", "3.14", "3.15"]
+        env:
+            UV_PYTHON: ${{ matrix.python-version }}
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@v5
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: ${{ matrix.python-version }}
+
+            - name: Install dependencies
+              run: uv sync --all-groups
+
             - name: Run tests
               run: uv run pytest
+
+    # Branch protection on main requires a check with this exact name.
+    required:
+        name: Test & Lint
+        needs: [lint, test]
+        if: always()
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Fail unless all jobs succeeded
+              if: needs.lint.result != 'success' || needs.test.result != 'success'
+              run: exit 1

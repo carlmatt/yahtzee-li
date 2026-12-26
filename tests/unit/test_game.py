@@ -1,4 +1,4 @@
-"""Tests for game.py — Game orchestration, turn cycle, rankings."""
+"""Tests for game.py — Game orchestration, turn cycle, Yahtzee bonus."""
 
 from unittest.mock import MagicMock, patch
 
@@ -25,36 +25,6 @@ def make_game(num_players=2):
     players = [Player(name=f"P{i}") for i in range(num_players)]
     display = make_display()
     return Game(players=players, display=display), players, display
-
-
-# ---------------------------------------------------------------------------
-# _get_final_rankings
-# ---------------------------------------------------------------------------
-
-
-def test_final_rankings_sorted_descending():
-    game, players, _ = make_game(3)
-    players[0].scorecard.fill(Category.CHANCE, 10)
-    players[1].scorecard.fill(Category.CHANCE, 30)
-    players[2].scorecard.fill(Category.CHANCE, 20)
-    ranked = game._get_final_rankings()
-    assert [p.name for p in ranked] == ["P1", "P2", "P0"]
-
-
-def test_final_rankings_single_player():
-    game, players, _ = make_game(1)
-    players[0].scorecard.fill(Category.CHANCE, 25)
-    ranked = game._get_final_rankings()
-    assert ranked == players
-
-
-def test_final_rankings_equal_scores_stable():
-    """Ties should include all tied players without dropping any."""
-    game, players, _ = make_game(2)
-    for p in players:
-        p.scorecard.fill(Category.CHANCE, 15)
-    ranked = game._get_final_rankings()
-    assert len(ranked) == 2
 
 
 # ---------------------------------------------------------------------------

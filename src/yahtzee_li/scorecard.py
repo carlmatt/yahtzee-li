@@ -3,45 +3,6 @@
 from yahtzee_li import scoring
 from yahtzee_li.scoring import Category
 
-_UPPER_CATEGORIES: frozenset[Category] = frozenset(
-    {
-        Category.ONES,
-        Category.TWOS,
-        Category.THREES,
-        Category.FOURS,
-        Category.FIVES,
-        Category.SIXES,
-    }
-)
-
-_LOWER_CATEGORIES: frozenset[Category] = frozenset(
-    {
-        Category.THREE_OF_A_KIND,
-        Category.FOUR_OF_A_KIND,
-        Category.FULL_HOUSE,
-        Category.SMALL_STRAIGHT,
-        Category.LARGE_STRAIGHT,
-        Category.YAHTZEE,
-        Category.CHANCE,
-    }
-)
-
-_ALL_CATEGORIES: list[Category] = [
-    Category.ONES,
-    Category.TWOS,
-    Category.THREES,
-    Category.FOURS,
-    Category.FIVES,
-    Category.SIXES,
-    Category.THREE_OF_A_KIND,
-    Category.FOUR_OF_A_KIND,
-    Category.FULL_HOUSE,
-    Category.SMALL_STRAIGHT,
-    Category.LARGE_STRAIGHT,
-    Category.YAHTZEE,
-    Category.CHANCE,
-]
-
 UPPER_BONUS_THRESHOLD = 63
 UPPER_BONUS_VALUE = 35
 YAHTZEE_BONUS_VALUE = 100
@@ -63,7 +24,7 @@ class Scorecard:
     """
 
     def __init__(self) -> None:
-        self.scores: dict[Category, int | None] = {cat: None for cat in _ALL_CATEGORIES}
+        self.scores: dict[Category, int | None] = {cat: None for cat in Category}
         self.yahtzee_bonus_count: int = 0
 
     # ------------------------------------------------------------------
@@ -103,7 +64,7 @@ class Scorecard:
 
     def available_categories(self) -> list[Category]:
         """Return the list of unfilled categories in canonical order."""
-        return [cat for cat in _ALL_CATEGORIES if self.scores[cat] is None]
+        return [cat for cat in Category if self.scores[cat] is None]
 
     def is_joker(self, values: list[int]) -> bool:
         """Return True if *values* is a Yahtzee and the Yahtzee box is already filled.
@@ -142,7 +103,7 @@ class Scorecard:
         if matching_upper in available:
             return [matching_upper]
 
-        open_lower = [cat for cat in available if cat in _LOWER_CATEGORIES]
+        open_lower = [cat for cat in available if cat in scoring.LOWER_CATEGORIES]
         return open_lower or available
 
     def potential_scores(self, values: list[int]) -> dict[Category, int]:
@@ -171,7 +132,7 @@ class Scorecard:
     def upper_subtotal(self) -> int:
         """Sum of all filled upper-section scores."""
         return sum(
-            v for cat, v in self.scores.items() if cat in _UPPER_CATEGORIES and v is not None
+            v for cat, v in self.scores.items() if cat in scoring.UPPER_CATEGORIES and v is not None
         )
 
     def upper_bonus(self) -> int:
@@ -181,7 +142,7 @@ class Scorecard:
     def lower_total(self) -> int:
         """Sum of all filled lower-section scores."""
         return sum(
-            v for cat, v in self.scores.items() if cat in _LOWER_CATEGORIES and v is not None
+            v for cat, v in self.scores.items() if cat in scoring.LOWER_CATEGORIES and v is not None
         )
 
     def yahtzee_bonus_total(self) -> int:
@@ -203,5 +164,5 @@ class Scorecard:
 
     def reset(self) -> None:
         """Clear all scores and bonuses, returning the scorecard to its initial state."""
-        self.scores = {cat: None for cat in _ALL_CATEGORIES}
+        self.scores = {cat: None for cat in Category}
         self.yahtzee_bonus_count = 0
