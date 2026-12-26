@@ -1,11 +1,11 @@
 ## Technical Standards
 
 - Use Python when possible.
-- Use the latest Python syntax (e.g. 3.14+).
+- Use Python 3.12+ syntax. Python 3.12 is the oldest supported version.
 - Implement proper error handling.
 - Use async/await for asynchronous operations.
 - Run `ruff format` and `ruff check --fix` on any python files you have edited.
-- Never put `#!/usr/bin/env python3` at the top of python scripts. We run our scripts with python out of virtual environments as `./venv/bin/python` or with `uv run`.
+- Never put `#!/usr/bin/env python3` at the top of python scripts. We run our scripts with python out of virtual environments as `./.venv/bin/python` or with `uv run`.
 - Prefer `pathlib.Path` rather than `os.path` for path operations.
 
 ## Code Style

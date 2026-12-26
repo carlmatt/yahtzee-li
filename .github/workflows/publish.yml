@@ -29,6 +29,9 @@ jobs:
       - name: Lint (ruff check)
         run: uv run ruff check .
 
+      - name: Type check (ty)
+        run: uv run ty check
+
       - name: Run tests
         run: uv run pytest
 

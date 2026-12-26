@@ -8,6 +8,7 @@ from rich.panel import Panel
 from rich.rule import Rule
 from rich.table import Table
 
+from yahtzee_li import scoring
 from yahtzee_li.dice import Dice
 from yahtzee_li.player import Player
 from yahtzee_li.scoring import Category
@@ -37,25 +38,6 @@ _DICE_FACES: dict[int, list[str]] = {
     5: [" o   o ", "   o   ", " o   o "],
     6: [" o   o ", " o   o ", " o   o "],
 }
-
-_UPPER_CATEGORIES: list[Category] = [
-    Category.ONES,
-    Category.TWOS,
-    Category.THREES,
-    Category.FOURS,
-    Category.FIVES,
-    Category.SIXES,
-]
-
-_LOWER_CATEGORIES: list[Category] = [
-    Category.THREE_OF_A_KIND,
-    Category.FOUR_OF_A_KIND,
-    Category.FULL_HOUSE,
-    Category.SMALL_STRAIGHT,
-    Category.LARGE_STRAIGHT,
-    Category.YAHTZEE,
-    Category.CHANCE,
-]
 
 
 class Display:
@@ -253,7 +235,7 @@ class Display:
             return str(val) if val is not None else "[dim]-[/dim]"
 
         # Upper section
-        for cat in _UPPER_CATEGORIES:
+        for cat in scoring.UPPER_CATEGORIES:
             table.add_row(_CATEGORY_NAMES[cat], *[_cell(p, cat) for p in players])
 
         table.add_row(
@@ -275,7 +257,7 @@ class Display:
         table.add_section()
 
         # Lower section
-        for cat in _LOWER_CATEGORIES:
+        for cat in scoring.LOWER_CATEGORIES:
             table.add_row(_CATEGORY_NAMES[cat], *[_cell(p, cat) for p in players])
 
         table.add_section()
@@ -451,11 +433,13 @@ class Display:
         if len(players) > 1:
             self._console.print()
             medals = ["[1]", "[2]", "[3]", "[4]"]
-            for rank, player in enumerate(ranked, start=1):
+            totals = [p.scorecard.grand_total() for p in ranked]
+            for player, total in zip(ranked, totals, strict=True):
+                rank = totals.index(total) + 1
                 medal = medals[rank - 1] if rank <= len(medals) else "   "
                 self._console.print(
                     f"  {medal} [bold]{rank}.[/bold] {escape(player.name)}"
-                    f" — [yellow]{player.scorecard.grand_total()}[/yellow] pts"
+                    f" — [yellow]{total}[/yellow] pts"
                 )
 
         self._console.print()
@@ -472,20 +456,7 @@ class Display:
         bool
             True if they want another game.
         """
-        while True:
-            try:
-                raw = (
-                    self._console.input("[bold cyan]Play again? (y/n): [/bold cyan]")
-                    .strip()
-                    .lower()
-                )
-            except EOFError as err:
-                raise KeyboardInterrupt from err
-            if raw in ("y", "yes"):
-                return True
-            if raw in ("n", "no"):
-                return False
-            self.show_error("Please enter 'y' or 'n'.")
+        return self._prompt_yes_no("Play again?")
 
     def prompt_keep_players(self) -> bool:
         """Ask whether to keep the same players or re-enter names.
@@ -495,10 +466,14 @@ class Display:
         bool
             True to keep the same players with reset scorecards.
         """
+        return self._prompt_yes_no("Keep the same players?")
+
+    def _prompt_yes_no(self, question: str) -> bool:
+        """Ask *question* until the answer is yes or no."""
         while True:
             try:
                 raw = (
-                    self._console.input("[bold cyan]Keep the same players? (y/n): [/bold cyan]")
+                    self._console.input(f"[bold cyan]{question} (y/n): [/bold cyan]")
                     .strip()
                     .lower()
                 )

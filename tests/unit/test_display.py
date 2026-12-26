@@ -434,6 +434,26 @@ def test_show_winner_tie():
     assert d._console.print.called
 
 
+@pytest.mark.parametrize(
+    ("scores", "ranks"),
+    [([25, 25, 10], [1, 1, 3]), ([30, 20, 20], [1, 2, 2]), ([30, 20, 10], [1, 2, 3])],
+)
+def test_show_winner_tied_players_share_rank(scores, ranks):
+    d = Display()
+    output = io.StringIO()
+    d._console = Console(file=output, width=100)
+    players = [make_player(f"P{i}") for i in range(3)]
+    for player, score in zip(players, scores, strict=True):
+        player.scorecard.fill(Category.CHANCE, score)
+
+    d.show_winner(players)
+
+    standings = [ln.split() for ln in output.getvalue().splitlines() if ln.startswith("  [")]
+    assert [row[:3] for row in standings] == [
+        [f"[{rank}]", f"{rank}.", player.name] for rank, player in zip(ranks, players, strict=True)
+    ]
+
+
 # ---------------------------------------------------------------------------
 # show_farewell
 # ---------------------------------------------------------------------------
