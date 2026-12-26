@@ -4,6 +4,18 @@ All notable changes to **yahtzee-li** are documented here.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Test coverage badge in `README.md`; `.github/workflows/ci.yml` uploads coverage to Codecov
+
+### Fixed
+
+- `README.md` — PyPI badge URLs changed so GitHub stops showing outdated cached versions
+
+---
+
 ## [0.6.5] - 2026-12-26
 
 ### Added

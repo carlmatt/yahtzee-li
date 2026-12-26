@@ -1,9 +1,10 @@
 # yahtzee-li *(yaht-CLI)*
 
-[![PyPI version](https://img.shields.io/pypi/v/yahtzee-li.svg)](https://pypi.org/project/yahtzee-li/)
-[![Python 3.12+](https://img.shields.io/pypi/pyversions/yahtzee-li.svg)](https://pypi.org/project/yahtzee-li/)
+[![PyPI version](https://img.shields.io/pypi/v/yahtzee-li)](https://pypi.org/project/yahtzee-li/)
+[![Python 3.12+](https://img.shields.io/pypi/pyversions/yahtzee-li)](https://pypi.org/project/yahtzee-li/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Actions status](https://github.com/carlmatt/yahtzee-li/workflows/CI/badge.svg)](https://github.com/carlmatt/yahtzee-li/actions)
+[![Coverage](https://codecov.io/gh/carlmatt/yahtzee-li/graph/badge.svg)](https://codecov.io/gh/carlmatt/yahtzee-li)
 
 A professional-grade, colorful CLI Yahtzee game for 1–4 players, built in Python with `rich`.
 

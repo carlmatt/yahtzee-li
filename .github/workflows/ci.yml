@@ -59,7 +59,15 @@ jobs:
               run: uv sync --all-groups
 
             - name: Run tests
-              run: uv run pytest
+              run: uv run pytest --cov=yahtzee_li --cov-report=xml
+
+            # One upload is enough. A failed upload does not fail CI.
+            - name: Upload coverage to Codecov
+              if: matrix.python-version == '3.15'
+              uses: codecov/codecov-action@v7
+              with:
+                  files: ./coverage.xml
+                  token: ${{ secrets.CODECOV_TOKEN }}
 
     # Branch protection on main requires a check with this exact name.
     required:
